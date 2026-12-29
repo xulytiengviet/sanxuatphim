@@ -1,0 +1,97 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khung • Xưởng phim</title>
+<style>
+*{box-sizing:border-box}body{background:#0d0f12;color:#f2f3f5;font:14px/1.52 system-ui;margin:0;--a:#cbfd65;--b:#303338;--m:#a3a8b1}header,.row,nav{display:flex;align-items:center;gap:12px}header{border-bottom:1px solid var(--b);padding:16px 4%;background:#121417}strong{font-size:20px;letter-spacing:2px}header svg{width:31px;color:var(--a)}.grow{flex:1}small,label,p{color:var(--m)}small{font-size:12px}button,a,select,input,textarea{font:inherit;color:inherit;background:#212429;border:1px solid var(--b);border-radius:9px;padding:10px 14px;text-decoration:none}button,a,select{cursor:pointer}button:hover,a:hover{border-color:var(--a)}button:disabled{opacity:.55;cursor:wait}.primary{background:var(--a);color:#12190c;font-weight:700;border:0;padding:13px 18px}main{max-width:1450px;margin:auto;padding:26px 4%}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.7px}h2{font-size:16px}.panel,dialog{background:#17191d;border:1px solid #2a2d32;border-radius:16px;padding:21px;min-width:0}section{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin:22px 0}label{display:block;font-size:13px;margin-top:15px}select,input,textarea{display:block;width:100%;margin-top:7px;background:#101215;color:white;outline-color:var(--a)}textarea{resize:vertical;min-height:100px}input[type=checkbox]{display:inline;width:auto;accent-color:var(--a);margin:0 8px 0 0}form .row>*{flex:1}form button{width:100%;margin-top:20px}.tag{font:600 11px monospace;letter-spacing:1px;color:var(--a)}#screen{aspect-ratio:9/16;max-width:250px;position:relative;overflow:hidden;border-radius:12px;margin:16px auto;background:#101215}img,video{width:100%;height:100%;object-fit:cover}#caption{position:absolute;bottom:18%;left:9%;right:9%;text-align:center;font-size:16px;font-weight:750;text-shadow:0 2px 4px black}nav{justify-content:center}nav button{padding:5px 12px}#steps>div{display:flex;align-items:center;gap:12px;padding:12px 0;color:var(--m)}i{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#282b30;font:12px monospace}.active i{background:var(--a);color:#101215}.ok i{color:var(--a);background:#273321}.active b{color:white}#msg{background:#101215;padding:15px;border-radius:9px;overflow-wrap:anywhere;margin:12px 0;white-space:pre-wrap}#actions{display:flex;gap:7px;flex-wrap:wrap}#shots{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}.shot{padding:0;border:none;border-radius:9px;background:#202328;overflow:hidden;text-align:left;display:flex;flex-direction:column}.shot img{height:92px;object-position:50% 42%}.shot div{padding:10px}.shot.selected{outline:2px solid var(--a)}dialog{color:white;width:min(490px,95vw)}dialog::backdrop{background:#000a}dialog button{margin-top:14px}#history{width:min(300px,30vw);margin:0}#steps{margin:12px 0}summary{cursor:pointer;color:var(--a)}details p{white-space:pre-wrap;overflow-wrap:anywhere}audio{width:100%;height:34px}#notice{color:#ffbc81}#cost{margin-top:14px;display:block}#err{color:#ffa27c} [hidden]{display:none!important}
+@media(max-width:970px){section{grid-template-columns:1fr 1fr}section article:last-child{grid-column:1/-1}#shots{grid-template-columns:repeat(3,1fr)}header small{display:none}}@media(max-width:660px){section{display:block}.panel{margin-bottom:14px}#shots{grid-template-columns:repeat(2,1fr)}header,.row{flex-wrap:wrap}header button{font-size:12px;padding:8px}#history{width:100%}h1{font-size:22px}}
+</style>
+<header><svg viewBox="0 0 32 32" fill="currentColor"><path d="M1 9L27 1l2 6L3 15zm2 8h26v13H3z"/><path fill="#15171a" d="M13 19l8 4-8 5zM6 7l3-1 5 5-3 1zm10-3 3-1 5 5-3 1z"/></svg><strong>KHUNG</strong><small>Studio phim ngắn</small><span class="grow"></span><button onclick="$('keys').showModal()">⚙　Cấu hình API</button><button onclick="fresh()">＋ Phim mới</button></header>
+<main><div class="row"><div class="grow"><div class="tag">PHÒNG SẢN XUẤT　/　9:16</div><h1 id="title">Tín hiệu cuối cùng</h1></div><select id="history" aria-label="Mở dự án"></select></div>
+<section><form class="panel" id="form"><h2>Ý tưởng phim</h2>
+<label>Mô tả cho đạo diễn AI<textarea maxlength="2400" id="brief" required>Trailer khoa học viễn tưởng. Một người đi tìm tín hiệu cuối cùng sau khi thành phố biến mất. Kết thúc bất ngờ.</textarea></label>
+<div class="row"><label>Biên kịch<select id="provider"><option value="Demo">Thử ngoại tuyến</option><option>OpenAI</option><option>DeepSeek</option></select></label><label>Thời lượng<select id="seconds"><option>15</option><option selected>30</option><option>60</option></select></label></div>
+<label>Quyền quyết định<select id="mode"><option value="auto">Tự động đến khi xuất MP4</option><option value="review">Duyệt kịch bản và tư liệu</option></select></label>
+<div id="extras"><label><input type="checkbox" id="web">Nghiên cứu web · OpenAI</label><label><input type="checkbox" id="images" checked>Ảnh theo cảnh · OpenAI</label><label><input type="checkbox" id="voice" checked>Giọng AI Coral · OpenAI</label></div>
+<small id="cost"></small><button class="primary" id="start">▶　Bắt đầu sản xuất</button><p id="err" role="alert"></p></form>
+<article class="panel"><div class="row"><h2 class="grow">Màn hình dựng</h2><small>720 × 1280</small></div><div id="screen"></div><nav id="nav"><button onclick="show(idx-1)" aria-label="Trước">←</button><small id="number"></small><button onclick="show(idx+1)" aria-label="Sau">→</button></nav><div id="listen"></div></article>
+<article class="panel"><div class="row"><h2 class="grow">Tiến độ sản xuất</h2><span class="tag" id="ratio"></span></div><div id="steps"></div><small id="status"></small><p id="msg" aria-live="polite"></p><div id="actions"></div><details hidden id="research"><summary>Tư liệu và nguồn</summary><p id="notes"></p></details><p id="notice"></p></article></section>
+<article class="panel"><div class="row"><h2 class="grow">Bảng phân cảnh</h2><small id="hint"></small></div><div id="shots"></div></article></main>
+<dialog id="keys"><h2>Kết nối nhà cung cấp</h2><p>Khóa chỉ dùng trong phiên trang này và gửi tới máy chủ Python cục bộ. Có thể dùng biến môi trường thay thế.</p><label>OpenAI<input id="oa" type="password" autocomplete="off"></label><label>DeepSeek<input id="ds" type="password" autocomplete="off"></label><button class="primary" onclick="$('keys').close()">Xong</button></dialog>
+<dialog id="edit"><h2 id="sceneTitle"></h2><label>Thoại và phụ đề<textarea id="line" maxlength="100"></textarea></label><label>Mô tả hình ảnh<textarea id="visual" maxlength="3000"></textarea></label><button onclick="$('edit').close()">Đóng</button> <button id="save" class="primary">Áp dụng</button></dialog>
+<script>
+const $=id=>document.getElementById(id), val=id=>$(id).value, put=(id,v)=>$(id).textContent=v
+const sample=['Cả thành phố biến mất sau một đêm.','Chỉ còn một tín hiệu trên đỉnh núi.','Tôi đi theo nó suốt ba ngày.','Rồi chiếc máy phát gọi tên tôi.','Giọng nói ấy đến từ ngày mai.','Và nó bảo tôi đừng quay về.'].map(line=>({line,visual:'Minh họa ngoại tuyến'}))
+let jobs=[],job=null,idx=0,timer,previous=""
+function options(){
+ const demo=val('provider')==='Demo',n=val('seconds')==='15'?3:6
+ $('extras').hidden=demo
+ $('brief').readOnly=demo
+ put('cost',demo?'Bản thử dùng truyện và tranh mẫu cố định, không lời đọc. Chọn OpenAI hoặc DeepSeek để nhập ý tưởng riêng.':'API có tính phí. Tối đa 2 lượt viết, '+($('images').checked?n:0)+' ảnh, '+($('voice').checked?n:0)+' lượt đọc và '+Number($('web').checked)+' yêu cầu nghiên cứu. Tắt ảnh để dùng tranh mẫu.')
+ if(!job) draw()
+}
+function rows(){return job?job.rows:val('seconds')==='15'?[sample[0],sample[1],sample[5]]:sample}
+function editable(){return job?.step===2&&job.status==='review'}
+function show(i,film=false){
+ const list=rows(), n=list.length
+ idx=n?(i+n)%n:0
+ const a=$('screen'); a.replaceChildren();$('listen').replaceChildren()
+ $('nav').hidden=!n||film
+ if(film){const v=document.createElement('video');v.controls=true;v.src='/'+job.id+'/film.mp4';a.append(v);return}
+ if(!n)return
+ let img=new Image();img.src=src(idx);a.append(img)
+ let cap=document.createElement('div');cap.id='caption';cap.textContent=list[idx].line;a.append(cap)
+ put('number','Cảnh '+(idx+1)+' / '+n)
+ if(job?.voice&&job.step>=3){const audio=new Audio('/'+job.id+'/'+idx+'.wav');audio.controls=true;$('listen').append(audio)}
+ document.querySelectorAll('.shot').forEach((b,k)=>b.classList.toggle('selected',k===idx))
+}
+function src(i){return !job?'/demo/'+i:i<job.ready?'/'+job.id+'/'+i+'.png':"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='160'%3E%3Crect width='90' height='160' fill='%23292d36'/%3E%3C/svg%3E"}
+function draw(){
+ const step=job?.step||0,state=job?.status,done=state==='done',n=rows().length
+ put('title',job?job.brief.slice(0,45):val('provider')==='Demo'?'Tín hiệu cuối cùng':'Phim mới')
+ put('ratio',step+' / 5')
+ $('steps').innerHTML=['Nghiên cứu'+(job&&!job.web?' · bỏ qua':''),'Kịch bản','Hình ảnh và giọng đọc','Dựng phim và phụ đề','Kiểm tra MP4'].map((x,i)=>'<div class="'+(i<step?'ok':i===step?'active':'')+'"><i>'+(i<step?'✓':'0'+(i+1))+'</i><b>'+x+'</b></div>').join('')
+ put('status',({done:'HOÀN TẤT',review:'CHỜ DUYỆT',running:'ĐANG CHẠY',error:'CẦN KIỂM TRA',paused:'ĐÃ DỪNG'})[state]||'SẴN SÀNG')
+ put('msg',job?.message||'Đang xem phim mẫu. Bấm bắt đầu để dựng video.')
+ $('research').hidden=!job?.notes
+ put('notes',job?[job.notes,...job.sources].join('\n'):'')
+ $('shots').replaceChildren()
+ put('hint',editable()?'Bấm từng cảnh để sửa':n+' cảnh · '+(job?.seconds||val('seconds'))+' giây')
+ rows().forEach((r,i)=>{
+ let b=document.createElement('button'); b.className='shot'
+ let im=new Image();im.src=src(i);let t=document.createElement('div');t.textContent='0'+(i+1)+'　'+r.line;b.append(im,t);$('shots').append(b)
+ b.onclick=()=>{show(i);put('sceneTitle','Cảnh '+(i+1));for(let k of ['line','visual']){$(k).value=r[k];$(k).readOnly=!editable()}$('save').hidden=!editable();$('save').onclick=()=>{r.line=val('line');r.visual=val('visual');$('edit').close();draw()};$('edit').showModal()}
+ })
+ show(idx,done)
+ $('actions').replaceChildren()
+ function action(label,fn,file){
+ let b=document.createElement(file?'a':'button');b.textContent=label
+ if(file){b.href='/'+job.id+'/'+file;b.download=file}else b.onclick=fn
+ $('actions').append(b)}
+ if(done){action('▶ Xem phim',()=>show(0,true));for(let f of ['film.mp4','film.srt','state.json'])action(f.split('.')[1].toUpperCase(),null,f)}
+ else if(job)action(state==='running'?'Tạm dừng':state==='review'?'Duyệt và tiếp tục':'Tiếp tục',()=>send({id:job.id,action:state==='running'?'pause':'resume',rows:job.rows}))
+ $('start').disabled=jobs.some(j=>j.status==='running')
+ put('start',job?'＋　Sản xuất bản mới':'▶　Bắt đầu sản xuất')
+}
+async function refresh(id){
+ clearTimeout(timer)
+ jobs=await (await fetch('/jobs')).json()
+ $('history').replaceChildren(new Option('Dự án mới',''),...jobs.map(j=>new Option(j.brief.slice(0,30)+' · '+j.seconds+'s · '+new Date(j.created*1000).toLocaleTimeString(),j.id)))
+ job=jobs.find(j=>j.id===id)||null
+ if(job&&job.id!==previous){for(const k of ["brief","seconds","provider"])$(k).value=job[k];for(const k of ["web","images","voice"])$(k).checked=job[k];$("mode").value=job.auto?"auto":"review";options()}
+ previous=job?.id||""
+ $('history').value=job?.id||''
+ draw()
+ if(jobs.some(j=>j.status==='running'))timer=setTimeout(()=>refresh(job?.id),1300)
+}
+async function send(b){
+ put('err','');$('start').disabled=true
+ try{
+ const res=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,oa:val('oa'),ds:val('ds')})})
+ const data=await res.json();if(data.error)throw Error(data.error)
+ idx=0;await refresh(data.id)
+ }catch(e){put('err',e.message);$('start').disabled=false}
+}
+$('form').onsubmit=e=>{e.preventDefault();send({brief:val('brief'),seconds:+val('seconds'),provider:val('provider'),auto:val('mode')==='auto',web:$('web').checked,images:$('images').checked,voice:$('voice').checked})}
+function fresh(){idx=0;$('form').reset();job=null;options();refresh()}
+$('form').onchange=options
+$('history').onchange=()=>{idx=0;refresh(val('history'))}
+options();refresh().catch(()=>put('err','Hãy mở qua http://127.0.0.1:8765 sau khi chạy studio.py'))
+</script></html>
